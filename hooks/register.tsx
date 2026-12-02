@@ -175,8 +175,9 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
     ultimoFundo = `pedido em ${e.surface}, cena "${e.props.scene}"`
+    // Desenha só o fundo deste mod: outro tema instalado tem o seu próprio.
+    if (e.props.plugin !== 'sunnyday' || e.props.scene !== 'dia') return next(e)
     if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
-    if (e.props.scene !== 'dia') return next(e)
 
     const { Svg } = $.ui.resolve(e)
     const p = await read($, paisagem)

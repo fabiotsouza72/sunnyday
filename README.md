@@ -2,9 +2,13 @@
 
 Mod do Claude (app desktop e mobile) que abre cada conversa com um fundo de **dia ensolarado**.
 
-- **Sol atrelado ao limite de 5 horas**: o sol percorre o céu conforme o uso da janela `five_hour`
-  (0% = manhã, ~45% = meio-dia, ~85% = pôr do sol, 100% = crepúsculo com estrelas). A partir de 75% chegam nuvens como alerta,
-  até cobrirem o sol perto de 100%. Quando a janela reinicia, amanhece de novo.
+- **Tempo atrelado ao limite de 5 horas** (janela `five_hour`): até 50% é dia de sol, com o sol no
+  lado direito do céu (fora da área da conversa) descendo aos poucos. Depois o céu fecha e começa
+  uma chuva fina (~55%), que vira chuva (~65%), chuva forte com vento (~80%) e tempestade com
+  relâmpagos perto de 100%. A paisagem escurece junto. Quando a janela reinicia, volta o sol.
+- **Luz que segue o sol**: faces de prédios e copas mais claras do lado do sol, sombras projetadas
+  no chão que se alongam conforme ele desce.
+- **Faixa de leitura**: um véu claro e sutil no centro, atrás da conversa.
 - **Paisagem pelo assunto** (palavras-chave, sem gastar limite; o primeiro prompt com assunto claro escolhe a cena, que fica até o fim da conversa): trabalho → cidade com
   prédios ou janela de escritório; lazer → praia ou campo. Ao abrir, começa no campo.
 - **`/paisagem praia|campo|cidade|escritorio`** fixa a cena; **`/paisagem auto`** volta ao automático.
@@ -30,6 +34,12 @@ claude plugin install sunnyday --marketplace fabiotsouza72/sunnyday
 
 No app desktop, onde `/plugin` não roda: clique em + ao lado da caixa de mensagem, depois Plugins,
 Add marketplace com `fabiotsouza72/sunnyday`, e então Add plugin.
+
+## Créditos
+
+Ideias de melhoria inspiradas em [claude-backdrops](https://github.com/AkkiCode06/claude-backdrops) (MIT)
+e [snowfall-theme](https://github.com/Brezn610/snowfall-theme): nuvens com gradiente radial em vez de
+desfoque, faixa de leitura e iluminação direcional. Nenhum código deles foi copiado.
 
 ## Licença
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { classificar } from './assunto'
-import { cena, nuvensDeAlerta, posicaoSol } from './cenas'
+import { cena, nuvensDeAlerta, posicaoSol, tempo } from './cenas'
 
 const BACKDROP = { plugin: 'sunnyday', component: 'Backdrop', props: { scene: 'dia', plugin: 'sunnyday', glass: { blur: 18, opacity: 0.55 } } } as const
 
@@ -33,13 +33,25 @@ test('classifica trabalho, lazer e neutro', () => {
   expect(classificar('petição')).toBe('trabalho')
 })
 
-test('o sol desce e as nuvens chegam conforme o uso', () => {
-  expect(posicaoSol(50).y).toBeLessThan(posicaoSol(5).y)
+test('o sol desce pelo lado direito, longe da conversa, e o tempo fecha com o uso', () => {
+  for (const pct of [0, 25, 50, 75, 100]) expect(posicaoSol(pct).x).toBeGreaterThan(1100)
+  expect(posicaoSol(50).y).toBeGreaterThan(posicaoSol(5).y)
   expect(posicaoSol(95).y).toBeGreaterThan(posicaoSol(50).y)
-  expect(posicaoSol(95).x).toBeGreaterThan(posicaoSol(10).x)
-  expect(nuvensDeAlerta(60)).toBe(0)
-  expect(nuvensDeAlerta(76)).toBeGreaterThan(0)
+  expect(nuvensDeAlerta(40)).toBe(0)
+  expect(nuvensDeAlerta(55)).toBeGreaterThan(0)
   expect(nuvensDeAlerta(100)).toBe(5)
+})
+
+test('chuva fina começa depois de 50% e vira tempestade perto de 100%', () => {
+  expect(cena('campo', 40).includes('class="chuvaLonge"')).toBe(false)
+  expect(cena('campo', 58).includes('class="chuvaLonge"')).toBe(true)
+  expect(cena('campo', 58).includes('class="chuvaPerto"')).toBe(false)
+  expect(cena('campo', 85).includes('class="chuvaPerto"')).toBe(true)
+  expect(cena('campo', 85).includes('class="clarao"')).toBe(false)
+  expect(cena('campo', 97).includes('class="clarao"')).toBe(true)
+  expect(tempo(20)).toBe('manhã de sol')
+  expect(tempo(58)).toBe('chuva fina')
+  expect(tempo(97)).toBe('tempestade')
 })
 
 test('todas as cenas são SVG enxutos e sem imagem embutida', () => {
@@ -47,7 +59,7 @@ test('todas as cenas são SVG enxutos e sem imagem embutida', () => {
     for (const pct of [0, 50, 80, 100]) {
       const svg = cena(p, pct)
       expect(svg.startsWith('<svg')).toBe(true)
-      expect(svg.length).toBeLessThan(40000)
+      expect(svg.length).toBeLessThan(55000)
       expect(svg.includes('<image')).toBe(false)
       expect(svg.includes('href')).toBe(false)
     }
@@ -119,6 +131,16 @@ test('no terminal o fundo fica com o engine', async ($, on) => {
     return <Text>engine</Text>
   })
   const ui = await $.ui.mount({ ...BACKDROP, surface: 'terminal' })
+  expect(await ui.find({ type: 'Svg' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('o fundo de outro tema não é desenhado por este mod', async ($, on) => {
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>outro tema</Text>
+  })
+  const ui = await $.ui.mount({ ...BACKDROP, props: { ...BACKDROP.props, plugin: 'outro-tema' }, surface: 'desktop' })
   expect(await ui.find({ type: 'Svg' })).toBeUndefined()
   await ui.unmount()
 })
