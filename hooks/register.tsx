@@ -9,6 +9,8 @@ import { makeColors } from './make-colors.js'
 const paisagem = atom({ plugin: 'sunnyday', key: 'paisagem' } as const, 'campo' as Paisagem)
 const uso5h = atom({ plugin: 'sunnyday', key: 'uso5h' } as const, 0)
 const manual = atom({ plugin: 'sunnyday', key: 'manual' } as const, false)
+// true depois que um prompt definiu a categoria da conversa: a cena não muda mais nela.
+const definido = atom({ plugin: 'sunnyday', key: 'definido' } as const, false)
 
 const PAISAGENS: readonly Paisagem[] = ['praia', 'campo', 'cidade', 'escritorio']
 const TRABALHO: readonly Paisagem[] = ['cidade', 'escritorio']
@@ -138,15 +140,14 @@ export const register: Register = on => {
   // Assunto do prompt: trabalho → cidade/escritório; lazer → praia/campo.
   on('prompt.submit', async ($, e, next) => {
     const doUsuario = e.origin.kind === 'composer' || e.origin.kind === 'bridge' || e.origin.kind === 'sdk'
-    if (doUsuario && !e.command && !e.isMeta && !(await read($, manual))) {
+    // Só o primeiro prompt que decide a categoria escolhe a cena; depois ela fica na conversa.
+    if (doUsuario && !e.command && !e.isMeta && !(await read($, manual)) && !(await read($, definido))) {
       const assunto = classificar(e.text)
       if (assunto !== null) {
         const opcoes = assunto === 'trabalho' ? TRABALHO : LAZER
-        const atual = await read($, paisagem)
-        if (!opcoes.includes(atual)) {
-          await update($, paisagem, () => sortear(opcoes, e.text))
-          await status($)
-        }
+        await update($, paisagem, () => sortear(opcoes, e.text))
+        await update($, definido, () => true)
+        await status($)
       }
     }
     return next(e)
@@ -159,8 +160,9 @@ export const register: Register = on => {
     }
     if (pedido === 'auto' || pedido === '') {
       await update($, manual, () => false)
+      await update($, definido, () => false)
       await status($)
-      return { text: 'Paisagem automática: muda conforme o assunto (trabalho → cidade/escritório, lazer → praia/campo).' }
+      return { text: 'Paisagem automática: o próximo prompt com assunto claro escolhe a cena (trabalho → cidade/escritório, lazer → praia/campo), que fica até o fim da conversa.' }
     }
     if (!PAISAGENS.includes(pedido as Paisagem)) {
       return { text: `Paisagem desconhecida: "${pedido}". Use praia, campo, cidade, escritorio, auto ou status.` }

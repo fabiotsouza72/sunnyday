@@ -9,6 +9,8 @@ declare module 'claude-code' {
       uso5h: number
       /** true depois de /paisagem <nome>: o assunto deixa de trocar a cena. */
       manual: boolean
+      /** true depois que um prompt definiu a categoria (trabalho/lazer) da conversa. */
+      definido: boolean
     }
   }
 }

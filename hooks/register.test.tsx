@@ -55,23 +55,30 @@ test('todas as cenas são SVG enxutos e sem imagem embutida', () => {
   expect(cena('campo', 100).split('class="nuvem"').length).toBeGreaterThan(cena('campo', 10).split('class="nuvem"').length)
 })
 
-test('prompt de trabalho troca para cidade/escritório; de lazer, para praia/campo', async ($, on) => {
+test('o primeiro prompt com assunto define a cena, e ela fica na conversa', async ($, on) => {
   on('prompt.submit', (_$, e) => ({ text: e.text }))
   on('ui.status', () => ({ value: undefined }))
 
-  const antes = await $.ui.mount({ ...BACKDROP, surface: 'desktop' })
-  expect((await antes.find({ type: 'Svg' }))?.props.alt).toContain('no campo')
-  await antes.unmount()
+  const alt = async () => {
+    const ui = await $.ui.mount({ ...BACKDROP, surface: 'desktop' })
+    const texto = String((await ui.find({ type: 'Svg' }))?.props.alt)
+    await ui.unmount()
+    return texto
+  }
+
+  expect(await alt()).toContain('no campo')
+
+  // Neutro: ainda não decide.
+  await $.prompt.submit(enviar('olá, tudo bem?'))
+  expect(await alt()).toContain('no campo')
 
   await $.prompt.submit(enviar('Preciso redigir um contrato e um parecer para o cliente'))
-  const trabalho = await $.ui.mount({ ...BACKDROP, surface: 'desktop' })
-  expect(String((await trabalho.find({ type: 'Svg' }))?.props.alt)).toMatch(/cidade|escritório/)
-  await trabalho.unmount()
+  const trabalho = await alt()
+  expect(trabalho).toMatch(/cidade|escritório/)
 
+  // Assunto de lazer depois: a cena não muda.
   await $.prompt.submit(enviar('Quero ideias de passeio na praia nas férias'))
-  const lazer = await $.ui.mount({ ...BACKDROP, surface: 'desktop' })
-  expect(String((await lazer.find({ type: 'Svg' }))?.props.alt)).toMatch(/praia|campo/)
-  await lazer.unmount()
+  expect(await alt()).toBe(trabalho)
 })
 
 test('o uso de 5h aparece na descrição da cena', async ($, on) => {

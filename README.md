@@ -3,9 +3,9 @@
 Mod do Claude (app desktop e mobile) que abre cada conversa com um fundo de **dia ensolarado**.
 
 - **Sol atrelado ao limite de 5 horas**: o sol percorre o céu conforme o uso da janela `five_hour`
-  (0% = manhã, ~50% = meio-dia, 100% = pôr do sol). A partir de 75% chegam nuvens como alerta,
+  (0% = manhã, ~45% = meio-dia, ~85% = pôr do sol, 100% = crepúsculo com estrelas). A partir de 75% chegam nuvens como alerta,
   até cobrirem o sol perto de 100%. Quando a janela reinicia, amanhece de novo.
-- **Paisagem pelo assunto** (palavras-chave do prompt, sem gastar limite): trabalho → cidade com
+- **Paisagem pelo assunto** (palavras-chave, sem gastar limite; o primeiro prompt com assunto claro escolhe a cena, que fica até o fim da conversa): trabalho → cidade com
   prédios ou janela de escritório; lazer → praia ou campo. Ao abrir, começa no campo.
 - **`/paisagem praia|campo|cidade|escritorio`** fixa a cena; **`/paisagem auto`** volta ao automático.
 - Barra de status: `☀ 42% de 5h · praia`.
