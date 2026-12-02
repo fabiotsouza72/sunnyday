@@ -2,6 +2,8 @@
 
 **Your Claude 5-hour usage limit, as weather.** · **O limite de 5 horas do Claude, como clima.**
 
+![sunnyday: the countryside going from sun to thunderstorm as the 5-hour limit goes from 0% to 100%](assets/demo.gif)
+
 ![sunnyday: four landscapes going from sun to storm as the 5-hour limit is used](assets/preview.png)
 
 [English](#english) · [Português](#português)
