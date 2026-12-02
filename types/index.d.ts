@@ -2,7 +2,7 @@ export type Paisagem = 'praia' | 'campo' | 'cidade' | 'escritorio'
 
 declare module 'claude-code' {
   interface PluginState {
-    'dia-ensolarado': {
+    'sunnyday': {
       /** Cena desenhada no fundo. */
       paisagem: Paisagem
       /** Percentual usado da janela de 5 horas (0 sem leitura). */

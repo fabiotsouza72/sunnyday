@@ -3,7 +3,7 @@ import { expect, test } from 'claude-code/testing'
 import { classificar } from './assunto'
 import { cena, nuvensDeAlerta, posicaoSol } from './cenas'
 
-const BACKDROP = { plugin: 'dia-ensolarado', component: 'Backdrop', props: { scene: 'dia', plugin: 'dia-ensolarado', glass: { blur: 18, opacity: 0.55 } } } as const
+const BACKDROP = { plugin: 'sunnyday', component: 'Backdrop', props: { scene: 'dia', plugin: 'sunnyday', glass: { blur: 18, opacity: 0.55 } } } as const
 
 const medir = (percentUsed: number) => ({
   context: { window: 200000, tokens: 50000, percent: 25 },

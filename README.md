@@ -1,4 +1,4 @@
-# dia-ensolarado
+# sunnyday ☀
 
 Mod do Claude (app desktop e mobile) que abre cada conversa com um fundo de **dia ensolarado**.
 
@@ -17,7 +17,7 @@ No terminal não há fundo; só a linha de status aparece.
 No prompt de uma sessão do Claude Code no terminal:
 
 ```
-/plugin install dia-ensolarado --marketplace fabiotsouza72/dia-ensolarado
+/plugin install sunnyday --marketplace fabiotsouza72/sunnyday
 ```
 
 Responda `y` para adicionar o marketplace e escolha o escopo (usuário, para valer em todas as conversas).
@@ -25,11 +25,11 @@ Responda `y` para adicionar o marketplace e escolha o escopo (usuário, para val
 Pelo shell:
 
 ```
-claude plugin install dia-ensolarado --marketplace fabiotsouza72/dia-ensolarado
+claude plugin install sunnyday --marketplace fabiotsouza72/sunnyday
 ```
 
 No app desktop, onde `/plugin` não roda: clique em + ao lado da caixa de mensagem, depois Plugins,
-Add marketplace com `fabiotsouza72/dia-ensolarado`, e então Add plugin.
+Add marketplace com `fabiotsouza72/sunnyday`, e então Add plugin.
 
 ## Licença
 

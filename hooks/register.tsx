@@ -6,9 +6,9 @@ import { classificar } from './assunto'
 import { cena, descricao, NOMES } from './cenas'
 import { makeColors } from './make-colors.js'
 
-const paisagem = atom({ plugin: 'dia-ensolarado', key: 'paisagem' } as const, 'campo' as Paisagem)
-const uso5h = atom({ plugin: 'dia-ensolarado', key: 'uso5h' } as const, 0)
-const manual = atom({ plugin: 'dia-ensolarado', key: 'manual' } as const, false)
+const paisagem = atom({ plugin: 'sunnyday', key: 'paisagem' } as const, 'campo' as Paisagem)
+const uso5h = atom({ plugin: 'sunnyday', key: 'uso5h' } as const, 0)
+const manual = atom({ plugin: 'sunnyday', key: 'manual' } as const, false)
 
 const PAISAGENS: readonly Paisagem[] = ['praia', 'campo', 'cidade', 'escritorio']
 const TRABALHO: readonly Paisagem[] = ['cidade', 'escritorio']
@@ -27,7 +27,7 @@ const cincoHoras = (janelas: readonly SessionRateLimit[]) =>
 // ---------- visual: dia claro e quente ----------
 
 const { theme, problems } = makeColors({
-  label: 'Dia ensolarado',
+  label: 'Sunnyday',
   roles: { accent: '#1f78b4', danger: '#c0392b', success: '#3f8a3a', warning: '#b7791f', pro: '#7a52a8' },
   light: {
     gray: {

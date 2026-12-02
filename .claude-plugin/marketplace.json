@@ -1,5 +1,5 @@
 {
-  "name": "dia-ensolarado-local",
+  "name": "sunnyday",
   "owner": { "name": "Fabio Tomas Souza" },
-  "plugins": [{ "name": "dia-ensolarado", "source": "./" }]
+  "plugins": [{ "name": "sunnyday", "source": "./" }]
 }

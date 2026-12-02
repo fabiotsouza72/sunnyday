@@ -1,6 +1,6 @@
 {
-  "name": "dia-ensolarado",
-  "version": "0.1.2",
+  "name": "sunnyday",
+  "version": "0.2.0",
   "description": "Fundo de dia ensolarado (praia, campo, cidade ou escritório conforme o assunto) cujo sol e nuvens acompanham o uso da janela de 5 horas do Claude",
   "author": { "name": "Fabio Tomas Souza" },
   "license": "MIT",
