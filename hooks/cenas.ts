@@ -1,11 +1,13 @@
 // Gera o SVG do fundo em estilo de ilustração de paisagem: camadas com perspectiva atmosférica.
 //
 // O uso da janela de 5 horas conduz o tempo:
-//   0–50%   dia de sol; o sol, no terço direito do céu (fora da coluna da conversa), vai descendo;
-//   50–65%  o céu fecha e começa uma chuva fina;
-//   65–80%  chuva;
-//   80–92%  chuva forte, vento inclinando as gotas;
-//   92–100% tempestade: céu escuro, chuva densa e um relâmpago de tempos em tempos.
+//   0–15%   dia de sol; o sol, no terço direito do céu (fora da coluna da conversa), vai descendo;
+//   15–30%  nuvens chegando, o céu começa a acinzentar;
+//   30–45%  chuvisco;
+//   45–60%  chuva fina;
+//   60–75%  chuva;
+//   75–85%  chuva forte, vento inclinando as gotas;
+//   85–100% tempestade: céu escuro, chuva densa e um relâmpago de tempos em tempos.
 // A luz também cai ao longo do uso: a paisagem escurece até quase a silhueta.
 
 import type { Paisagem } from '../types'
@@ -40,18 +42,18 @@ const sorteio = (semente: number) => {
 
 // Luz do dia: [pct, topo, meio, horizonte, sol]
 const CEU: [number, string, string, string, string][] = [
-  [0, '#5f9fd8', '#9cc6e8', '#e6eef0', '#fff6da'],
-  [45, '#3a76b8', '#7fb0da', '#dbe8ee', '#fff2c8'],
-  [75, '#4b6488', '#8d9cb0', '#d8c3a0', '#ffd79a'],
-  [100, '#121a33', '#2a2f48', '#4a4658', '#d98a5a'],
+  [0, '#4f95d6', '#8fc0e8', '#e6eef0', '#fff6da'],
+  [20, '#3a76b8', '#7fb0da', '#dbe8ee', '#fff2c8'],
+  [55, '#4b6488', '#8d9cb0', '#c9bda6', '#ffd79a'],
+  [100, '#0f1628', '#262b3c', '#3e4250', '#c98a5a'],
 ]
 // Céu de tempestade, para onde o céu puxa conforme fecha.
 const TEMPORAL = { topo: '#2c3442', meio: '#4a535f', horizonte: '#69717b' }
 
-/** Quanto o céu está fechado: 0 até 45%, 1 em 100%. */
-export const nublado = (pct: number) => lim((pct - 45) / 50)
-/** Intensidade da chuva: 0 até 50%, 1 em 100%. */
-export const chuva = (pct: number) => lim((pct - 50) / 50)
+/** Quanto o céu está fechado: 0 até 15%, 1 em 80%. */
+export const nublado = (pct: number) => lim((pct - 15) / 65)
+/** Intensidade da chuva: 0 até 30% (chuvisco logo depois), 1 em 90%. */
+export const chuva = (pct: number) => lim((pct - 30) / 60)
 
 export const ceu = (pct: number) => {
   const p = Math.max(0, Math.min(100, pct))
@@ -60,16 +62,16 @@ export const ceu = (pct: number) => {
   const [p0, t0, m0, h0, s0] = CEU[i]!
   const [p1, t1, m1, h1, s1] = CEU[i + 1]!
   const t = (p - p0) / (p1 - p0)
-  const fecha = nublado(p) * 0.8
+  const fecha = nublado(p) * 0.85
   return {
     topo: mistura(mistura(t0, t1, t), TEMPORAL.topo, fecha * (1 - lim((p - 85) / 15) * 0.5)),
     meio: mistura(mistura(m0, m1, t), TEMPORAL.meio, fecha),
     horizonte: mistura(mistura(h0, h1, t), TEMPORAL.horizonte, fecha),
     sol: mistura(s0, s1, t),
     // 0 de dia, 1 no fim: escurece a paisagem até quase a silhueta.
-    escuro: Math.pow(lim((p - 50) / 50), 1.1),
+    escuro: lim((p - 30) / 70),
     // calor da luz baixa da tarde, antes do temporal.
-    dourado: lim(1 - Math.abs(p - 62) / 20) * 0.6,
+    dourado: lim(1 - Math.abs(p - 40) / 18) * 0.35,
     nublado: nublado(p),
     chuva: chuva(p),
   }
@@ -103,8 +105,8 @@ export const posicaoSol = (pct: number) => {
   }
 }
 
-/** Quantos bancos de nuvens de chuva: 0 até 50%, até 5 em 100%. */
-export const nuvensDeAlerta = (pct: number) => (pct < 50 ? 0 : Math.min(5, 1 + Math.floor(((pct - 50) / 50) * 5)))
+/** Quantos bancos de nuvens de chuva: 0 até 20%, até 5 a partir de 90%. */
+export const nuvensDeAlerta = (pct: number) => (pct < 20 ? 0 : Math.min(5, 1 + Math.floor(((pct - 20) / 70) * 5)))
 
 // ---------- nuvens ----------
 
@@ -156,9 +158,9 @@ const desenharChuva = (luz: Luz, pct: number) => {
   const angulo = 6 + 22 * k
   const cor = mistura('#dfe7f0', '#aab6c4', luz.escuro)
   const camadas: Camada[] = [
-    { id: 'chuvaLonge', n: Math.round(40 + 220 * k), compr: 20 + 22 * k, larg: 1.2, op: 0.22 + 0.2 * k, dur: 1.6 - 0.6 * k, cor },
+    { id: 'chuvaLonge', n: Math.round(70 + 200 * k), compr: 18 + 24 * k, larg: 1.3, op: 0.32 + 0.18 * k, dur: 1.6 - 0.6 * k, cor },
   ]
-  if (k > 0.25) {
+  if (k > 0.2) {
     camadas.push({ id: 'chuvaPerto', n: Math.round(20 + 140 * k), compr: 38 + 46 * k, larg: 1.8, op: 0.25 + 0.25 * k, dur: 1.05 - 0.4 * k, cor })
   }
   const partes = camadas.map((c, i) => camadaChuva(c, angulo, 31 + i * 17))
@@ -166,8 +168,8 @@ const desenharChuva = (luz: Luz, pct: number) => {
   let svg = partes.map(p => p.svg).join('')
 
   // Tempestade: um relâmpago de tempos em tempos (um clarão só por ciclo, longe de piscar).
-  if (pct >= 92) {
-    const ciclo = 12 - (pct - 92) * 0.5
+  if (pct >= 85) {
+    const ciclo = 13 - (pct - 85) * 0.35
     estilo +=
       `@keyframes clarao{0%,92%{opacity:0}93.5%{opacity:.42}96%{opacity:0}100%{opacity:0}}` +
       `.clarao{animation:clarao ${ciclo.toFixed(1)}s ease-out infinite;opacity:0}`
@@ -423,7 +425,19 @@ export const NOMES: Record<Paisagem, string> = {
 
 /** Como está o tempo, em palavras, para cada faixa de uso. */
 export const tempo = (pct: number) =>
-  pct < 30 ? 'manhã de sol' : pct < 50 ? 'tarde de sol' : pct < 65 ? 'chuva fina' : pct < 80 ? 'chuva' : pct < 92 ? 'chuva forte' : 'tempestade'
+  pct < 15
+    ? 'dia de sol'
+    : pct < 30
+      ? 'sol entre nuvens'
+      : pct < 45
+        ? 'chuvisco'
+        : pct < 60
+          ? 'chuva fina'
+          : pct < 75
+            ? 'chuva'
+            : pct < 85
+              ? 'chuva forte'
+              : 'tempestade'
 
 export const descricao = (paisagem: Paisagem, pct: number) => {
   const hora = tempo(pct)

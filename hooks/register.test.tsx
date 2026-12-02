@@ -37,21 +37,21 @@ test('o sol desce pelo lado direito, longe da conversa, e o tempo fecha com o us
   for (const pct of [0, 25, 50, 75, 100]) expect(posicaoSol(pct).x).toBeGreaterThan(1100)
   expect(posicaoSol(50).y).toBeGreaterThan(posicaoSol(5).y)
   expect(posicaoSol(95).y).toBeGreaterThan(posicaoSol(50).y)
-  expect(nuvensDeAlerta(40)).toBe(0)
-  expect(nuvensDeAlerta(55)).toBeGreaterThan(0)
+  expect(nuvensDeAlerta(15)).toBe(0)
+  expect(nuvensDeAlerta(25)).toBeGreaterThan(0)
   expect(nuvensDeAlerta(100)).toBe(5)
 })
 
-test('chuva fina começa depois de 50% e vira tempestade perto de 100%', () => {
-  expect(cena('campo', 40).includes('class="chuvaLonge"')).toBe(false)
-  expect(cena('campo', 58).includes('class="chuvaLonge"')).toBe(true)
-  expect(cena('campo', 58).includes('class="chuvaPerto"')).toBe(false)
-  expect(cena('campo', 85).includes('class="chuvaPerto"')).toBe(true)
-  expect(cena('campo', 85).includes('class="clarao"')).toBe(false)
-  expect(cena('campo', 97).includes('class="clarao"')).toBe(true)
-  expect(tempo(20)).toBe('manhã de sol')
-  expect(tempo(58)).toBe('chuva fina')
-  expect(tempo(97)).toBe('tempestade')
+test('chuvisco começa logo depois de 30% e vira tempestade a partir de 85%', () => {
+  expect(cena('campo', 28).includes('class="chuvaLonge"')).toBe(false)
+  expect(cena('campo', 33).includes('class="chuvaLonge"')).toBe(true)
+  expect(cena('campo', 33).includes('class="chuvaPerto"')).toBe(false)
+  expect(cena('campo', 60).includes('class="chuvaPerto"')).toBe(true)
+  expect(cena('campo', 80).includes('class="clarao"')).toBe(false)
+  expect(cena('campo', 88).includes('class="clarao"')).toBe(true)
+  expect(tempo(10)).toBe('dia de sol')
+  expect(tempo(41)).toBe('chuvisco')
+  expect(tempo(95)).toBe('tempestade')
 })
 
 test('todas as cenas são SVG enxutos e sem imagem embutida', () => {

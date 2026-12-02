@@ -2,10 +2,12 @@
 
 Mod do Claude (app desktop e mobile) que abre cada conversa com um fundo de **dia ensolarado**.
 
-- **Tempo atrelado ao limite de 5 horas** (janela `five_hour`): até 50% é dia de sol, com o sol no
-  lado direito do céu (fora da área da conversa) descendo aos poucos. Depois o céu fecha e começa
-  uma chuva fina (~55%), que vira chuva (~65%), chuva forte com vento (~80%) e tempestade com
-  relâmpagos perto de 100%. A paisagem escurece junto. Quando a janela reinicia, volta o sol.
+- **Tempo atrelado ao limite de 5 horas** (janela `five_hour`), com o sol no lado direito do céu
+  (fora da área da conversa) descendo aos poucos:
+  - até 15%: dia de sol · 15–30%: nuvens chegando
+  - 30–45%: chuvisco · 45–60%: chuva fina · 60–75%: chuva · 75–85%: chuva forte com vento
+  - 85–100%: tempestade com relâmpagos
+  A paisagem escurece a partir de 30%. Quando a janela reinicia, volta o sol.
 - **Luz que segue o sol**: faces de prédios e copas mais claras do lado do sol, sombras projetadas
   no chão que se alongam conforme ele desce.
 - **Faixa de leitura**: um véu claro e sutil no centro, atrás da conversa.
