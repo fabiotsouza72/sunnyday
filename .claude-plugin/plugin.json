@@ -3,5 +3,6 @@
   "version": "0.1.2",
   "description": "Fundo de dia ensolarado (praia, campo, cidade ou escritório conforme o assunto) cujo sol e nuvens acompanham o uso da janela de 5 horas do Claude",
   "author": { "name": "Fabio Tomas Souza" },
+  "license": "MIT",
   "types": "./types/index.d.ts"
 }

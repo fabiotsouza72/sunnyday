@@ -30,3 +30,7 @@ claude plugin install dia-ensolarado --marketplace fabiotsouza72/dia-ensolarado
 
 No app desktop, onde `/plugin` não roda: clique em + ao lado da caixa de mensagem, depois Plugins,
 Add marketplace com `fabiotsouza72/dia-ensolarado`, e então Add plugin.
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE).
