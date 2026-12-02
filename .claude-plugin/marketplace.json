@@ -1,0 +1,5 @@
+{
+  "name": "dia-ensolarado-local",
+  "owner": { "name": "Fabio Tomas Souza" },
+  "plugins": [{ "name": "dia-ensolarado", "source": "./" }]
+}
